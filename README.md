@@ -2,8 +2,8 @@
 
 A free website and Discord bot for your Trackmania club. It collects everyone's
 times on the seasonal campaign and Weekly Shorts, and turns them into
-standings, replays, rivalries and a Hall of Fame. It updates itself every
-couple of hours and carries your club's own name.
+standings, replays, rivalries, a Hall of Fame and an end-of-season Wrapped. It
+updates itself every couple of hours and carries your club's own name.
 
 **[Set it up for your club →](docs/SETUP.md)** One person sets it up, with no
 coding and no server to run. Everyone else just opens the website.
@@ -70,6 +70,18 @@ Made by **[Dean Cook](https://x.com/deanishes)** · **[OBSIDEA](https://obsidea.
   standings.
 - A Trackmania fun fact every 48 hours.
 - Your own news, when you add a file to [`changelog/`](changelog/README.md).
+
+### Season Wrapped
+- A full-screen story of each member's season: maps, medals, club 1sts, snipes,
+  best map, rival and driver type.
+- It ends in a picture to share.
+- The home page links to it as each season ends.
+
+| | | | |
+| --- | --- | --- | --- |
+| ![Opening slide](docs/images/wrapped-start.jpg) | ![Author medals](docs/images/wrapped-medals.jpg) | ![The big rivalry](docs/images/wrapped-rival.jpg) | ![The picture to share](docs/images/wrapped-card.jpg) |
+
+![Everyone's Wrapped for the season](docs/images/wrapped-all.jpg)
 
 ### Works on phones
 

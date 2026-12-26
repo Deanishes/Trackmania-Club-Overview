@@ -5,6 +5,8 @@ import { computeHallOfFame, firstLogOf, someHidden } from './achievements.js';
 import { activity, battles, bestOn, fmtTime, medalOf, phaseOf, placesOn, plain, rivalry, targets, totals } from './logic.js';
 import { faceOff, rivalryPages } from './rivalry.js';
 import { ago, commentSection, connect, me } from './social.js';
+import { computeWrapped, defaultSeason, inTheAir } from './wrapped-data.js';
+import { wrappedStory, wrappedTickets } from './wrapped.js';
 
 // Club portal front end. Reads the JSON in ./data/ (written by scripts/merge.mjs).
 // Everything is built with DOM methods and textContent (dom.js), so names,
@@ -436,7 +438,7 @@ async function homeView() {
       .then((real) => { if (real) pad.padOnly(); })
       .catch((e) => { console.warn('3D model not shown, drawing the simple car:', e.message); pad.showCar(); });
   });
-  return [hero, stats, h('div', { class: 'home-panels' }, table, weekPanel, feedPanel, fightPanel, talkPanel)];
+  return [hero, wrappedBanner(), stats, h('div', { class: 'home-panels' }, table, weekPanel, feedPanel, fightPanel, talkPanel)];
 }
 
 // ---------- replays --------------------------------------------------------------
@@ -536,6 +538,7 @@ async function seasonView(id) {
   const [c, more] = await Promise.all([getJson(`seasons/${selected}.json`), extras()]);
   return [
     pageHead(c.name, `${fmtDate(c.start)}${c.end ? ` – ${fmtDate(c.end)}` : ''}`,
+      h('a', { class: 'btn-quiet', href: `#wrapped/all/${c.campaignId}` }, 'Season Wrapped'),
       list.length > 1 ? picker(list, selected, 'Season', (v) => { location.hash = `#season/${v}`; }) : null),
     c.standings?.length ? [h('h3', {}, 'Club standings'), campaignStandings(c)] : [],
     h('h3', {}, 'Times on each map'), mapGrid(c, more),
@@ -825,6 +828,48 @@ async function fameView(seasonKey) {
   ];
 }
 
+// ---------- season wrapped ----------------------------------------------------------
+
+// The way in from Home, while a season is ending or has just ended.
+function wrappedBanner() {
+  const s = defaultSeason(state.seasons);
+  if (!inTheAir(s)) return null;
+  const mine = state.latest.members.some((m) => m.accountId === me.get());
+  const over = phaseOf(s) !== 'live';
+  return h('a', { class: 'wr-banner', href: mine ? `#wrapped/${me.get()}/${s.campaignId}` : '#wrapped' }, h('div', { class: 'wr-chev', 'aria-hidden': 'true' }, h('i')),
+    h('div', {}, h('strong', {}, `${plain(s.name)} Wrapped`), h('span', {}, over ? 'The season’s over. See how it went.' : 'The season’s nearly over. See it so far.')),
+    h('b', {}, mine ? '▶ Play yours' : '▶ Play'));
+}
+
+async function wrappedView(who, seasonId) {
+  const s = seasonId ? state.seasons.find((x) => String(x.campaignId) === seasonId) : defaultSeason(state.seasons);
+  if (!s) { if (seasonId) throw new Missing(seasonId); return [pageHead('Season Wrapped'), h('p', { class: 'muted' }, 'No season data yet.')]; }
+  const [season, { weeks }, cards] = await Promise.all([getJson(`seasons/${s.campaignId}.json`), allCampaigns(), replayCards()]);
+  const data = computeWrapped({ season, weeks, weeklyRanks: state.latest.weeklyRanks ?? {}, ids: state.latest.members.map((m) => m.accountId) });
+  const name = plain(season.name);
+  const ctx = { nameOf, colorOf, avatar, cards, toast, me: me.get(), mine: who === me.get(), club: plain(state.latest.club.name),
+    shareLink: () => share(`wrapped/${who}/${s.campaignId}`, `${nameOf(who)}’s ${name} Wrapped:`) };
+  if (who && who !== 'all') {
+    const m = data.members.get(who);
+    if (m) return [wrappedStory(m, data, ctx)];
+    if (!state.latest.members.some((x) => x.accountId === who)) throw new Missing(who);
+    return [crumb(`#wrapped/all/${s.campaignId}`, 'Everyone’s Wrapped'), pageHead(`${name} Wrapped`), h('div', { class: 'note' }, `${nameOf(who)} has no times this season yet.`)];
+  }
+  const { club } = data;
+  return [
+    pageHead(`${name} Wrapped`, data.over ? 'The season in review. Pick a driver.' : `The season so far. It ends ${fmtDate(season.end)}, and these keep changing until then.`,
+      state.seasons.length > 1 ? picker(state.seasons, s.campaignId, 'Season', (v) => { location.hash = `#wrapped/all/${v}`; }) : null),
+    data.members.size ? wrappedTickets(data, ctx) : h('p', { class: 'muted' }, 'Nobody has a time this season yet.'),
+    h('h3', {}, 'The club’s season'),
+    h('div', { class: 'stats' },
+      statCard('Maps driven', String(club.maps), `campaign and ${plural(data.weeks.length, 'Weekly Shorts week')}`, 'var(--accent)'),
+      statCard('Author medals', String(club.authors), 'by everyone together', 'var(--author)'),
+      statCard('Snipes', String(club.snipes), 'times a club 1st changed hands', '#ff5c7a'),
+      club.hottest ? statCard('Most fought over', h('a', { class: 'player-link', href: `#map/${club.hottest.map.uid}` }, plain(club.hottest.map.name)), `1st changed hands ${plural(club.hottest.changes, 'time')}`, GOLD) : null),
+    h('p', { class: 'muted small' }, 'Counts the season’s campaign and the finished Weekly Shorts weeks that ended in it. Snipes are worked out from when bests were set, so weeks saved without dates and some early ones are missing.'),
+  ];
+}
+
 // ---------- fresh data -------------------------------------------------------------
 // Updates run a few times a day, whenever GitHub gets to them, so the page says
 // how old the data is rather than guessing when the next one lands.
@@ -858,7 +903,7 @@ async function showNews() {
 
 const VIEWS = {
   home: [homeView, 'Home'], season: [seasonView, 'Season'], weekly: [weeklyView, 'Weekly Shorts'], replays: [replaysView, 'Replays'],
-  replay: [replayView, 'Replay', 'replays'], map: [mapView, 'Map'], players: [playersView, 'Players'], player: [playerView, 'Player', 'players'], rivalry: [rivalryView, 'Rivalries', 'players'], fame: [fameView, 'Hall of Fame'],
+  replay: [replayView, 'Replay', 'replays'], map: [mapView, 'Map'], players: [playersView, 'Players'], player: [playerView, 'Player', 'players'], rivalry: [rivalryView, 'Rivalries', 'players'], fame: [fameView, 'Hall of Fame'], wrapped: [wrappedView, 'Season Wrapped', 'season'],
 };
 const scrolls = new Map(); // where each page was left, for the Back button
 let renders = 0; let here = null; let clicked = false;

@@ -41,13 +41,17 @@ GitHub Action (every 2 h)
   from when each member's best was set. World rank tiers use each member's
   overall Weekly Shorts rank (per-map ranks aren't available to the portal's
   Nadeo account). The log is left out of the site while a week's times are secret.
+- Season Wrapped: Home links to it from two weeks before a season ends until
+  three weeks after. The Season page always does. Until the season ends it says
+  "so far".
 - Weekly Shorts times are hidden by Nadeo until the Sunday 17:00 UTC reveal; the
   site shows them as "hidden" until then.
 
 Front end: `site/app.js` (pages and routing), `logic.js` (rules shared by the
 pages: places, gaps, feed, rivalries; no DOM), `dom.js` (builds elements),
 `ghosts.js` + `map3d.js` (replay viewer), `progress.js` (how far along the
-course each run is, for order, gaps and sectors), `social.js` (comments).
+course each run is, for order, gaps and sectors), `social.js` (comments),
+`wrapped-data.js` + `wrapped.js` + `wrapped.css` (Season Wrapped: rules, story, looks).
 `scripts/replay-cards.mjs` writes each course's outline when the site is built.
 
 Comments are `worker/worker.js`, a Cloudflare Worker with one SQLite Durable
