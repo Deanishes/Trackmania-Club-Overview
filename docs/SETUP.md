@@ -1,5 +1,8 @@
 # Set it up for your club
 
+Only one person needs to do this. Everyone else in the club just opens the
+website: no login, nothing to install.
+
 It's all done in the browser. Steps 1 to 5 give you a working website;
 6 and 7 are optional. Everything your club needs to change is in `config.json`
 and in your own repo's secrets.
@@ -80,7 +83,7 @@ The bot posts new weeks, final results, new club 1sts, live standings, and a
 fun fact every 48 hours. No fun facts? Actions → *Fun fact* → **⋯** →
 **Disable workflow**.
 
-## 7. Map comments (optional)
+## 7. Map comments (beta, optional)
 
 Comments and reactions need somewhere to be stored: a free Cloudflare account.
 

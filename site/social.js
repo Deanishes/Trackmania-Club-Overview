@@ -162,5 +162,5 @@ export function commentSection(api, map, { nameOf, avatar, members, hasReplay = 
   setUp();
   api.thread(map).then((d) => { data = d; draw(); }).catch((e) => list.replaceChildren(h('li', { class: 'muted' }, e.message)));
   return h('section', { class: 'panel comment-panel', id: 'comments' },
-    h('div', { class: 'panel-head' }, h('h3', {}, 'Comments ', count), bar), list, form, join, status);
+    h('div', { class: 'panel-head' }, h('h3', {}, 'Comments ', h('small', { class: 'muted' }, '(beta) '), count), bar), list, form, join, status);
 }

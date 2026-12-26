@@ -5,8 +5,10 @@ times on the seasonal campaign and Weekly Shorts, and turns them into
 standings, replays, rivalries and a Hall of Fame. It updates itself every
 couple of hours and carries your club's own name.
 
-**[Set it up for your club →](docs/SETUP.md)** No coding, and no
-server to run.
+**[Set it up for your club →](docs/SETUP.md)** One person sets it up, with no
+coding and no server to run. Everyone else just opens the website.
+
+Made by **Dean Cook** · **[OBSIDEA](https://www.obsidea.com/)**
 
 ![Home page: the season leader, this week's Weekly Shorts and a 3D car](docs/images/home.jpg)
 
@@ -24,6 +26,10 @@ server to run.
 
 ![Weekly Shorts standings](docs/images/weekly.jpg)
 
+| Every time on every season map | One map's leaderboard |
+| --- | --- |
+| ![Season table with each member's time on each map](docs/images/season.jpg) | ![Map page with the club leaderboard and world record](docs/images/map.jpg) |
+
 ### Replays
 - Everyone's best run on a map, raced side by side with the world record, from
   above or in 3D.
@@ -31,6 +37,12 @@ server to run.
 - Share a link to an exact moment.
 
 ![A replay seen from above, with live standings](docs/images/replay.jpg)
+
+| The same replay in 3D | Where the time goes |
+| --- | --- |
+| ![3D replay with the cars on the track](docs/images/replay-3d.jpg) | ![Gap chart and sector times](docs/images/replay-gaps.jpg) |
+
+![All replays, each with its track outline](docs/images/replays.jpg)
 
 ### Rivalries and players
 - **Rivalry pages:** any two members, map by map and week by week, and who's
@@ -41,11 +53,17 @@ server to run.
 
 ![A rivalry page between two players](docs/images/rivalry.jpg)
 
+| A player's page | Who beats whom |
+| --- | --- |
+| ![Player page with medals, wins and next targets](docs/images/player.jpg) | ![Table of how often each member is faster than each other member](docs/images/who-beats-whom.jpg) |
+
 ### Hall of Fame
 - 30 achievements showing everyone who has earned each: 7 all-time Legends, and
   23 that start fresh each season.
 
-![Hall of Fame](docs/images/fame.jpg)
+![Hall of Fame standings](docs/images/fame.jpg)
+
+![Achievement cards with the members who earned them](docs/images/achievements.jpg)
 
 ### Discord bot (optional)
 - Posts new weeks, final results, new club 1sts and changes in the live
@@ -53,7 +71,13 @@ server to run.
 - A Trackmania fun fact every 48 hours.
 - Your own news, when you add a file to [`changelog/`](changelog/README.md).
 
-### Comments (optional)
+### Works on phones
+
+| Home | Weekly Shorts | Rivalry |
+| --- | --- | --- |
+| ![Home on a phone](docs/images/phone-home.jpg) | ![Weekly Shorts on a phone](docs/images/phone-weekly.jpg) | ![Rivalry on a phone](docs/images/phone-rivalry.jpg) |
+
+### Comments (beta, optional)
 - Comments and reactions on every map, for members who have your club code.
 
 ## Try it first
@@ -69,17 +93,21 @@ Then go to http://localhost:8080.
 
 ## What you need
 
+Only the person setting it up needs these. Members don't log in or give the
+site any details.
+
 | | For | Cost |
 | --- | --- | --- |
 | GitHub account | The website and the updates | Free (public repo) |
 | Trackmania dedicated server account | Reading your club's times | Free |
 | Your club's ID | Telling it which club to show | |
 | Discord webhook | Bot posts (optional) | Free |
-| Cloudflare account | Comments (optional) | Free plan |
+| Cloudflare account | Comments (beta, optional) | Free plan |
 
-You use your own accounts throughout. Your logins go in your repo's encrypted
-GitHub secrets, never in its files, and nothing is sent to the makers of this
-project. [How it works and how it's secured](docs/HOW-IT-WORKS.md) covers the
+That person adds the dedicated server account's login once, as an encrypted
+GitHub secret in the club's own copy. It's a separate account made just for
+this, not anyone's Ubisoft login. It never appears in the files or on the
+website, and nothing is sent to the makers of this project. [How it works and how it's secured](docs/HOW-IT-WORKS.md) covers the
 details, including what's public.
 
 ## Make it yours
@@ -93,6 +121,8 @@ It's plain HTML, CSS and JavaScript with no packages to install. Run the tests
 with `npm run test:all` (Node 22). Issues and pull requests are welcome.
 
 ## Licence and credits
+
+Made by Dean Cook, [OBSIDEA](https://www.obsidea.com/).
 
 The code is under the [MIT licence](LICENSE). These parts have their own:
 
