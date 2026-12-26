@@ -8,7 +8,7 @@ couple of hours and carries your club's own name.
 **[Set it up for your club →](docs/SETUP.md)** One person sets it up, with no
 coding and no server to run. Everyone else just opens the website.
 
-Made by **Dean Cook** · **[OBSIDEA](https://www.obsidea.com/)**
+Made by **[Dean Cook](https://x.com/deanishes)** · **[OBSIDEA](https://obsidea.com.au/)**
 
 ![Home page: the season leader, this week's Weekly Shorts and a 3D car](docs/images/home.jpg)
 
@@ -122,7 +122,7 @@ with `npm run test:all` (Node 22). Issues and pull requests are welcome.
 
 ## Licence and credits
 
-Made by Dean Cook, [OBSIDEA](https://www.obsidea.com/).
+Made by [Dean Cook](https://x.com/deanishes), [OBSIDEA](https://obsidea.com.au/).
 
 The code is under the [MIT licence](LICENSE). These parts have their own:
 
