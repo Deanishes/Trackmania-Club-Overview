@@ -290,7 +290,7 @@ export function wrappedStory(m, data, ctx) {
   const arrow = (cls, label, step) => h('button', { type: 'button', class: `wr-arrow ${cls}`, 'aria-label': label, onclick: () => go(at + step) }, step < 0 ? '‹' : '›');
   const [prev, next] = [arrow('prev', 'Previous', -1), arrow('next', 'Next', 1)];
 
-  const root = h('section', { class: 'wr', 'aria-label': title }, h('h2', { class: 'sr' }, title), prev,
+  const root = h('section', { class: 'wr-root', 'aria-label': title }, h('h2', { class: 'sr' }, title), prev,
     h('div', { class: 'wr-stage' }, holder, zone('back', -1), zone('on', 1), bars,
       h('div', { class: 'wr-top' }, h('span', { class: 'wr-who' }, ctx.avatar(m.id), ctx.nameOf(m.id)), pause, h('a', { class: 'wr-icon', href: back, 'aria-label': 'Close' }, '✕'))),
     next);
